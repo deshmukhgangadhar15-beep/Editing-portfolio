@@ -52,6 +52,14 @@ h1{font-size:clamp(2.9rem,8vw,5.6rem);font-weight:800}
 .btn.primary:hover{background:var(--cyan)}
 .btn.ghost{border-color:var(--line);color:var(--text)}
 .btn.ghost:hover{border-color:var(--text)}
+.btn.smart-highlight{border-color:var(--cyan);background:rgba(55,230,255,.12);color:#fff;box-shadow:0 0 22px rgba(55,230,255,.22)}
+.btn.smart-highlight:hover{background:rgba(55,230,255,.24);border-color:var(--pink)}
+
+/* support smart-link banner */
+.support-box{margin-top:1.4rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:linear-gradient(120deg,rgba(55,230,255,.12),rgba(255,61,154,.12));border:1px solid rgba(55,230,255,.45);border-radius:18px;padding:1rem 1.25rem}
+.support-box strong{display:block;font-size:1rem}
+.support-box small{display:block;color:var(--muted);font-size:.88rem}
+.support-url{font-size:.82rem;color:var(--cyan);word-break:break-all;margin-top:.25rem}
 
 /* timeline visual */
 .tl{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:1.2rem;position:relative;overflow:hidden}
@@ -113,6 +121,14 @@ textarea{min-height:130px;resize:vertical}
 .status.wait{background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
 .mail{display:inline-block;border-bottom:1px solid var(--line);margin-bottom:1.6rem}
 
+/* ad slots */
+.ad-grid{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;margin-top:1.5rem}
+.ad-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:.6rem;overflow:hidden}
+.ad-label{font-size:.75rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.4rem}
+.ad-slot iframe{border:0;display:block;max-width:100%}
+.ad-320x50{width:100%;max-width:340px;min-height:78px;margin:1.25rem auto 0}
+.ad-160x600{width:180px;min-height:630px}
+
 /* disco instagram button */
 .disco{position:relative;display:inline-flex;border-radius:999px;padding:2px;overflow:hidden;isolation:isolate}
 .disco::before{content:"";position:absolute;inset:-150%;background:conic-gradient(from 0deg,var(--pink),var(--violet),var(--cyan),#ffe14d,var(--pink));animation:spin 3s linear infinite;z-index:-2}
@@ -167,7 +183,8 @@ h1{background:linear-gradient(100deg,#fff 0%,var(--cyan) 35%,var(--violet) 65%,v
   .links{width:100%;justify-content:center;gap:.25rem;overflow-x:auto;scrollbar-width:none}
   .links::-webkit-scrollbar{display:none}
   .links a{padding:.45rem .8rem;font-size:.9rem;white-space:nowrap}
-  .hero,.contact{grid-template-columns:1fr}
+  .hero,.contact,.ad-grid{grid-template-columns:1fr}
+  .ad-160x600{width:100%;max-width:200px;margin:0 auto}
   .contact{padding:1.6rem}
   .stats{grid-template-columns:1fr}
   .bar{grid-template-columns:110px 1fr 40px;gap:.7rem}
@@ -207,7 +224,15 @@ h1{background:linear-gradient(100deg,#fff 0%,var(--cyan) 35%,var(--violet) 65%,v
         <div class="cta">
           <a class="btn primary" href="#portfolio">Watch my work</a>
           <a class="btn ghost" href="#contact">Hire me</a>
-          <a class="btn ghost ad-smart" href="https://arwf.org/4/0e1352b46a966aba3a5054c1f1e690b3" target="_blank" rel="noopener noreferrer">Support Link (Ad)</a>
+          <a class="btn smart-highlight ad-smart" href="https://arwf.org/4/0e1352b46a966aba3a5054c1f1e690b3" target="_blank" rel="noopener noreferrer">Support Deshmukh Gamer (Smart Link)</a>
+        </div>
+        <div class="support-box" aria-label="Support Smart Link">
+          <div>
+            <strong>Support the Channel via Smart Link</strong>
+            <small>Opens the sponsor page in a new tab while keeping your portfolio open.</small>
+            <div class="support-url">https://arwf.org/4/0e1352b46a966aba3a5054c1f1e690b3</div>
+          </div>
+          <a class="btn primary ad-smart" href="https://arwf.org/4/0e1352b46a966aba3a5054c1f1e690b3" target="_blank" rel="noopener noreferrer">Open Smart Link</a>
         </div>
       </div>
       <div class="tl" aria-hidden="true">
@@ -222,6 +247,10 @@ h1{background:linear-gradient(100deg,#fff 0%,var(--cyan) 35%,var(--violet) 65%,v
       <div class="card stat"><b data-n="3" data-s="+ years">3+ years</b><span>Of professional video editing</span></div>
       <div class="card stat"><b data-n="100" data-s="+">100+</b><span>Videos edited</span></div>
       <div class="card stat"><b data-n="24" data-s=" hours">24 hours</b><span>Fast delivery on short videos</span></div>
+    </div>
+    <!-- Adsterra Banner 320x50 Slot -->
+    <div class="ad-slot ad-320x50" id="ad-banner-320">
+      <span class="ad-label">Sponsored</span>
     </div>
   </div>
 </section>
@@ -256,13 +285,19 @@ h1{background:linear-gradient(100deg,#fff 0%,var(--cyan) 35%,var(--violet) 65%,v
       <button aria-pressed="false" data-f="youtube">YouTube</button>
       <button aria-pressed="false" data-f="reels">Reels</button>
     </div>
-    <div class="projects">
-      <a class="card project" data-c="gaming" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t1"><span class="play">▶</span><span class="dur">1:24</span></div><div class="body"><h3>Gaming montage 1</h3><p>Fast cuts, beat sync and smooth slow motion.</p><div class="pills"><span class="pill">Premiere Pro</span><span class="pill">After Effects</span></div></div></a>
-      <a class="card project" data-c="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t2"><span class="play">▶</span><span class="dur">8:40</span></div><div class="body"><h3>YouTube vlog edit</h3><p>Clean cuts, subtitles and background music.</p><div class="pills"><span class="pill">DaVinci Resolve</span><span class="pill">Subtitles</span></div></div></a>
-      <a class="card project" data-c="reels" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t3"><span class="play">▶</span><span class="dur">0:30</span></div><div class="body"><h3>Instagram reel</h3><p>Trending style transitions in a 30 second reel.</p><div class="pills"><span class="pill">CapCut</span><span class="pill">Beat sync</span></div></div></a>
-      <a class="card project" data-c="gaming" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t4"><span class="play">▶</span><span class="dur">2:10</span></div><div class="body"><h3>Gaming highlights 2</h3><p>Best kills and funny moments with punchy sound effects.</p><div class="pills"><span class="pill">Sound design</span><span class="pill">Color grading</span></div></div></a>
-      <a class="card project" data-c="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t5"><span class="play">▶</span><span class="dur">10:05</span></div><div class="body"><h3>Long video edit</h3><p>A 10 minute video paced for audience retention.</p><div class="pills"><span class="pill">Premiere Pro</span><span class="pill">Thumbnails</span></div></div></a>
-      <a class="card project" data-c="reels" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t6"><span class="play">▶</span><span class="dur">0:45</span></div><div class="body"><h3>YouTube Shorts</h3><p>Vertical video with a fast hook and captions.</p><div class="pills"><span class="pill">CapCut</span><span class="pill">Subtitles</span></div></div></a>
+    <div class="ad-grid">
+      <div class="projects">
+        <a class="card project" data-c="gaming" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t1"><span class="play">▶</span><span class="dur">1:24</span></div><div class="body"><h3>Gaming montage 1</h3><p>Fast cuts, beat sync and smooth slow motion.</p><div class="pills"><span class="pill">Premiere Pro</span><span class="pill">After Effects</span></div></div></a>
+        <a class="card project" data-c="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t2"><span class="play">▶</span><span class="dur">8:40</span></div><div class="body"><h3>YouTube vlog edit</h3><p>Clean cuts, subtitles and background music.</p><div class="pills"><span class="pill">DaVinci Resolve</span><span class="pill">Subtitles</span></div></div></a>
+        <a class="card project" data-c="reels" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t3"><span class="play">▶</span><span class="dur">0:30</span></div><div class="body"><h3>Instagram reel</h3><p>Trending style transitions in a 30 second reel.</p><div class="pills"><span class="pill">CapCut</span><span class="pill">Beat sync</span></div></div></a>
+        <a class="card project" data-c="gaming" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t4"><span class="play">▶</span><span class="dur">2:10</span></div><div class="body"><h3>Gaming highlights 2</h3><p>Best kills and funny moments with punchy sound effects.</p><div class="pills"><span class="pill">Sound design</span><span class="pill">Color grading</span></div></div></a>
+        <a class="card project" data-c="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t5"><span class="play">▶</span><span class="dur">10:05</span></div><div class="body"><h3>Long video edit</h3><p>A 10 minute video paced for audience retention.</p><div class="pills"><span class="pill">Premiere Pro</span><span class="pill">Thumbnails</span></div></div></a>
+        <a class="card project" data-c="reels" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="thumb t6"><span class="play">▶</span><span class="dur">0:45</span></div><div class="body"><h3>YouTube Shorts</h3><p>Vertical video with a fast hook and captions.</p><div class="pills"><span class="pill">CapCut</span><span class="pill">Subtitles</span></div></div></a>
+      </div>
+      <!-- Adsterra Banner 160x600 Slot -->
+      <aside class="ad-slot ad-160x600" id="ad-banner-160" aria-label="Advertisement">
+        <span class="ad-label">Sponsored</span>
+      </aside>
     </div>
   </div>
 </section>
@@ -435,7 +470,25 @@ var ADSTERRA_SMARTLINK = 'https://arwf.org/4/0e1352b46a966aba3a5054c1f1e690b3';
       else{show('err','Message could not be sent. Please try again.')}
     }).catch(function(){send.disabled=false;fallback(f)});
   });
+
+  /* Isolated Banner Renderers (prevents atOptions collision) */
+  function mountBanner(containerId, key, width, height){
+    var host=document.getElementById(containerId);
+    if(!host)return;
+    var iframe=document.createElement('iframe');
+    iframe.width=width;
+    iframe.height=height;
+    iframe.loading='lazy';
+    iframe.referrerPolicy='no-referrer-when-downgrade';
+    iframe.srcdoc='<!doctype html><html><body style="margin:0;padding:0;background:transparent;overflow:hidden;"><script>atOptions={key:"'+key+'",format:"iframe",height:'+height+',width:'+width+',params:{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/'+key+'"><\/script></body></html>';
+    host.appendChild(iframe);
+  }
+  mountBanner('ad-banner-320','8385986d93d01f6de9c719744e16ded8',320,50);
+  mountBanner('ad-banner-160','f9768a23fc23c5f5397659eccc7d3421',160,600);
 })();
 </script>
+
+<!-- Adsterra Script #1 (Popunder / Zone) -->
+<script data-cfasync="false" src="https://afders.org/1/7c01393eca053291f01193cdff5d5615"></script>
 </body>
 </html>
