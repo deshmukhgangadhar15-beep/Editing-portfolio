@@ -25,6 +25,14 @@ h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.05}
 h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800;margin-bottom:.8rem}
 .lead{color:var(--muted);max-width:58ch;margin:0 0 2.5rem}
 
+/* dismissible top ad bar (above-the-fold) */
+.top-ad-bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:85;background:rgba(7,11,26,.97);border-bottom:1px solid var(--cyan);padding:.45rem .75rem;display:flex;align-items:center;justify-content:center;gap:.65rem;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+.top-ad-bar.hidden{display:none}
+.top-ad-inner{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.top-ad-close{background:var(--panel-2);border:1px solid var(--line);color:#fff;border-radius:999px;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;font-size:.95rem}
+body.has-top-ad header{top:calc(68px + env(safe-area-inset-top,0px))}
+body.has-top-ad main{padding-top:64px}
+
 /* nav */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,11,26,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;height:68px}
@@ -47,6 +55,7 @@ h1{font-size:clamp(2.9rem,8vw,5.6rem);font-weight:800}
 .hero p.sub{color:var(--muted);max-width:50ch;margin:0 0 2rem}
 .cta{display:flex;flex-wrap:wrap;gap:.9rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.7rem;border-radius:999px;font:700 1rem "Manrope",sans-serif;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.btn.sm{padding:.45rem .9rem;font-size:.85rem}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:var(--text);color:#070b1a}
 .btn.primary:hover{background:var(--cyan)}
@@ -193,7 +202,14 @@ h1{background:linear-gradient(100deg,#fff 0%,var(--cyan) 35%,var(--violet) 65%,v
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.playhead,.disco::before,.disco::after{animation:none}*{transition:none!important}}
 </style>
 </head>
-<body>
+<body class="has-top-ad">
+<div class="top-ad-bar" id="top-ad-bar" role="region" aria-label="Featured Sponsor">
+  <div class="top-ad-inner">
+    <span class="ad-label" style="margin:0">Ad</span>
+    <a class="btn primary sm ad-smart" href="https://arwf.org/4/0e1352b46a966aba3a5054c1f1e690b3" target="_blank" rel="noopener noreferrer">Open Smart Link</a>
+  </div>
+  <button class="top-ad-close" id="top-ad-close" aria-label="Close ad bar">✕</button>
+</div>
 <div class="progress" id="progress"></div>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -383,6 +399,14 @@ var MY_EMAIL = 'deshmukhgangadhar15@gmail.com';
 var ADSTERRA_SMARTLINK = 'https://arwf.org/4/0e1352b46a966aba3a5054c1f1e690b3';
 
 (function(){
+  var topBar=document.getElementById('top-ad-bar'),topClose=document.getElementById('top-ad-close');
+  if(topClose&&topBar){
+    topClose.addEventListener('click',function(){
+      topBar.classList.add('hidden');
+      document.body.classList.remove('has-top-ad');
+    });
+  }
+
   var btn=document.querySelector('.menu-btn'),links=document.getElementById('links');
   btn.addEventListener('click',function(){var o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
   links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
